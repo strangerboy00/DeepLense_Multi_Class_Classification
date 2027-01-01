@@ -1,0 +1,45 @@
+# Local data and downloaded archives
+/dataset/
+/data/
+/train/
+/val/
+*.npy
+*.zip
+*.tar.gz
+
+# Python, Jupyter and local tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+.pytest_cache/
+.uv-cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.partial
+*.tmp
+
+# Only the recorded full run is published.
+/weights/*
+!/weights/current.txt
+!/weights/full_20261231_132119_302041/
+/weights/full_20261231_132119_302041/*
+!/weights/full_20261231_132119_302041/split.json
+!/weights/full_20261231_132119_302041/V[1-4].pth
+
+# Local comparison material outside this release
+/Report.md
+/helpers/compare_metrics.py
+/helpers/plot_results.py
+/results/comparison.csv
+/results/comparison.json
+/results/summary.png

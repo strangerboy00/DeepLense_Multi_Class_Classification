@@ -1,0 +1,323 @@
+2026-12-31 13:21:09.801512 V1_Baseline.ipynb START
+13:21:14 V1 cell 2 **Import Libraries**
+Device cuda
+13:21:19 V1 cell 4 **Dataset Path and Training Settings**
+Output folder weights/full_20261231_132119_302041
+13:21:19 V1 cell 6 **Data Loading and Understanding**
+Image shape (1, 150, 150)    Data type float64
+13:21:19 V1 cell 8 **Image Visualization**
+13:21:20 V1 cell 10 ### Class Distribution Analysis
+13:21:20 V1 cell 12 **Data Quality Analysis**
+Images loaded 5000
+Images loaded 10000
+Images loaded 15000
+Images loaded 20000
+Images loaded 25000
+Images loaded 30000
+(30000, 1, 150, 150) Pixel range 0.0 to 1.0
+13:28:04 V1 cell 14 **Dataset Splitting and Stratification**
+Training 27000    Validation 3000    Test 7500
+13:28:04 V1 cell 16 ## Label Encoding
+Training {'no': 9000, 'sphere': 9000, 'vort': 9000}
+Validation {'no': 1000, 'sphere': 1000, 'vort': 1000}
+Test {'no': 2500, 'sphere': 2500, 'vort': 2500}
+13:28:04 V1 cell 18 **Save the Split and Prepare Batches**
+Full run full_20261231_132119_302041
+Training 27000 Validation 3000 Test 7500
+13:28:06 V1 cell 21 **CNN with Batch Normalization and LeakyReLU**
+LensCNN(
+  (features): Sequential(
+    (0): Conv2d(1, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): LeakyReLU(negative_slope=0.01)
+    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Conv2d(16, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (5): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (6): LeakyReLU(negative_slope=0.01)
+    (7): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (8): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (9): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (10): LeakyReLU(negative_slope=0.01)
+    (11): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  )
+  (dropout): Dropout(p=0.0, inplace=False)
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=20736, out_features=3, bias=True)
+  )
+)
+13:28:07 V1 cell 23 **Random Rotations**
+13:28:07 V1 cell 25 **Training One Epoch**
+13:28:07 V1 cell 27 **Validation Accuracy and ROC-AUC**
+13:28:07 V1 cell 29 **Model Selection**
+13:28:07 V1 cell 31 **CNN Training Loop**
+13:28:07 V1 cell 33 **Baseline CNN Training**
+Baseline  1   Loss 1.1466   Validation AUC 0.54027
+Baseline  2   Loss 1.1272   Validation AUC 0.53691
+Baseline  3   Loss 1.1076   Validation AUC 0.57441
+Baseline  4   Loss 1.0853   Validation AUC 0.59159
+Baseline  5   Loss 1.0651   Validation AUC 0.60120
+Baseline  6   Loss 1.0374   Validation AUC 0.64237
+Baseline  7   Loss 1.0024   Validation AUC 0.65190
+Baseline  8   Loss 0.9743   Validation AUC 0.66201
+Baseline  9   Loss 0.9381   Validation AUC 0.68248
+Baseline 10   Loss 0.8975   Validation AUC 0.66834
+Selected epoch 10
+13:44:16 V1 cell 35 **Rotation Training**
+Rotation  1   Loss 1.0542   Validation AUC 0.67631
+Rotation  2   Loss 1.0183   Validation AUC 0.68268
+Rotation  3   Loss 1.0013   Validation AUC 0.70832
+Rotation  4   Loss 0.9811   Validation AUC 0.71426
+Rotation  5   Loss 0.9751   Validation AUC 0.72493
+Rotation  6   Loss 0.9533   Validation AUC 0.73431
+Rotation  7   Loss 0.9353   Validation AUC 0.72948
+Rotation  8   Loss 0.9251   Validation AUC 0.73446
+Rotation  9   Loss 0.9155   Validation AUC 0.75283
+Rotation 10   Loss 0.8962   Validation AUC 0.75914
+Rotation 11   Loss 0.8842   Validation AUC 0.76728
+Rotation 12   Loss 0.8735   Validation AUC 0.76803
+Rotation 13   Loss 0.8673   Validation AUC 0.78055
+Selected epoch 13
+14:05:20 V1 cell 37 **Dropout Training**
+Dropout  1   Loss 0.9752   Validation AUC 0.77402
+Dropout  2   Loss 0.9574   Validation AUC 0.77439
+Dropout  3   Loss 0.9494   Validation AUC 0.77680
+Selected epoch 0
+14:10:12 V1 cell 39 **V1 Fine-Tuning**
+V1  1   Loss 0.9548   Validation AUC 0.82997
+V1  2   Loss 0.9353   Validation AUC 0.83088
+V1  3   Loss 0.9274   Validation AUC 0.83149
+V1  4   Loss 0.9217   Validation AUC 0.83297
+V1  5   Loss 0.9106   Validation AUC 0.83329
+Selected epoch 5
+14:16:55 V1 cell 41 **CNN Training History**
+14:16:56 V1 cell 43 **Eight-View Evaluation**
+Validation ROC-AUC with eight views 0.83872
+14:17:02 V1 cell 45 ## Experimental Analysis
+14:20:30 V1 cell 47 **Overfitting Check**
+Split         Accuracy    ROC-AUC     Loss
+Training      67.09%      0.86076     0.8132
+Validation    64.80%      0.83872     0.8386
+Test          63.95%      0.83395     0.8415
+Training minus validation accuracy +2.29 percentage points
+14:20:30 V1 cell 49 **ROC Curves, Confusion Matrix and Classification Report**
+              precision    recall  f1-score   support
+
+          no     0.6214    0.9244    0.7432      2500
+      sphere     0.7326    0.2816    0.4068      2500
+        vort     0.6316    0.7124    0.6695      2500
+
+    accuracy                         0.6395      7500
+   macro avg     0.6618    0.6395    0.6065      7500
+weighted avg     0.6618    0.6395    0.6065      7500
+
+14:20:31 V1 cell 51 ## Final Model Export
+Saved weights/full_20261231_132119_302041/V1.pth
+Loaded weights/full_20261231_132119_302041/V1.pth
+V1 DONE 3556.984999999986
+2026-12-31 14:20:34.965846 V2_Fine_Tuning.ipynb START
+14:20:41 V2 cell 2 **Import Libraries**
+Device cuda
+14:20:45 V2 cell 4 **Load V1 Weights**
+Loaded weights/full_20261231_132119_302041/V1.pth
+Previous validation ROC-AUC 0.83872
+14:20:45 V2 cell 6 **Reuse the V1 Split**
+Matched original train manifest dc8ec94f9fed42c4687d2e4f26ee5cd9a934ddf76832287dbb10d17647fedc40
+Matched original val manifest 5b060e9c91f13b1cb0223266c3e9453e4852d6221bf280ec3d2cc167b320f8fc
+Full run full_20261231_132119_302041
+Training 27000 Validation 3000 Test 7500
+14:20:47 V2 cell 8 **Eight-View Augmentation**
+14:20:47 V2 cell 10 **V1 Starting Score**
+V1 validation accuracy 64.80%    ROC-AUC 0.83872
+14:20:56 V2 cell 12 **Fine-Tuning One Epoch**
+14:20:56 V2 cell 14 **V2 Model Selection**
+14:20:56 V2 cell 16 **V2 Fine-Tuning**
+Epoch 1   Loss 0.9263   Validation AUC 0.84487
+Epoch 2   Loss 0.9236   Validation AUC 0.84351
+Epoch 3   Loss 0.9238   Validation AUC 0.84512
+Epoch 4   Loss 0.9170   Validation AUC 0.84375
+Epoch 5   Loss 0.9112   Validation AUC 0.84542
+14:27:50 V2 cell 18 **V2 Refinement**
+Epoch 6   Loss 0.9110   Validation AUC 0.84736
+Best epoch 6
+14:29:04 V2 cell 20 **V2 Training History**
+14:29:04 V2 cell 22 ## Experimental Analysis
+14:30:15 V2 cell 24 **Overfitting Check**
+Split         Accuracy    ROC-AUC     Loss
+Training      69.49%      0.86901     0.7930
+Validation    67.37%      0.84736     0.8169
+Test          66.89%      0.84410     0.8204
+Training minus validation accuracy +2.13 percentage points
+14:30:15 V2 cell 26 **ROC Curves, Confusion Matrix and Classification Report**
+              precision    recall  f1-score   support
+
+          no     0.6521    0.9244    0.7647      2500
+      sphere     0.6355    0.5216    0.5729      2500
+        vort     0.7363    0.5608    0.6367      2500
+
+    accuracy                         0.6689      7500
+   macro avg     0.6746    0.6689    0.6581      7500
+weighted avg     0.6746    0.6689    0.6581      7500
+
+14:30:16 V2 cell 28 ## Final Model Export
+Saved weights/full_20261231_132119_302041/V2.pth
+14:30:16 V2 cell 30 **Model Comparison**
+Model      Train    Validation    Test    Test ROC-AUC
+V1        67.09%      64.80%    63.95%      0.83395
+V2        69.49%      67.37%    66.89%      0.84410
+Loaded weights/full_20261231_132119_302041/V2.pth
+V2 DONE 574.625
+2026-12-31 14:30:17.424388 V3_Feature_Correction.ipynb START
+14:30:20 V3 cell 2 **Import Libraries**
+Device cuda
+14:30:21 V3 cell 4 **Load V2 Weights**
+Loaded weights/full_20261231_132119_302041/V2.pth
+Previous validation ROC-AUC 0.84736
+14:30:21 V3 cell 6 **Reuse the V1 Split**
+Matched original train manifest dc8ec94f9fed42c4687d2e4f26ee5cd9a934ddf76832287dbb10d17647fedc40
+Matched original val manifest 5b060e9c91f13b1cb0223266c3e9453e4852d6221bf280ec3d2cc167b320f8fc
+Full run full_20261231_132119_302041
+Training 27000 Validation 3000 Test 7500
+14:30:22 V3 cell 8 **Freeze the V2 CNN**
+Frozen parameters 85731
+14:30:22 V3 cell 10 **Extract 233 Features**
+Feature matrix (30000, 233)
+14:31:18 V3 cell 12 **V2 Starting Score**
+V2 validation accuracy 67.37%    Macro ROC-AUC 0.84736
+14:31:18 V3 cell 14 **V3 Correction Head**
+Trainable parameters 15171
+CorrectionHead(
+  (layers): Sequential(
+    (0): Linear(in_features=233, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Linear(in_features=64, out_features=3, bias=True)
+  )
+)
+14:31:19 V3 cell 16 **V3 Optimizer and Learning Rate**
+14:31:20 V3 cell 18 **Training One Epoch**
+14:31:20 V3 cell 20 **Validation Accuracy and ROC-AUC**
+14:31:20 V3 cell 22 **V3 Model Training**
+14:31:20 V3 cell 24 **Train and Select V3**
+Epoch  10    Validation ROC-AUC 0.87780
+Epoch  20    Validation ROC-AUC 0.88436
+Epoch  30    Validation ROC-AUC 0.88711
+Epoch  40    Validation ROC-AUC 0.88938
+Epoch  50    Validation ROC-AUC 0.89222
+Epoch  60    Validation ROC-AUC 0.89216
+Epoch  70    Validation ROC-AUC 0.89300
+Epoch  80    Validation ROC-AUC 0.89418
+Epoch  90    Validation ROC-AUC 0.89459
+Epochs completed 99    Best epoch 84
+Best validation ROC-AUC 0.89470
+14:31:28 V3 cell 26 **V3 Training History**
+14:31:28 V3 cell 28 **Prepare the V4 Handoff**
+14:31:28 V3 cell 30 ## Experimental Analysis
+14:31:43 V3 cell 32 **Overfitting Check**
+Split         Accuracy    ROC-AUC     Loss
+Training      80.23%      0.93243     0.4681
+Validation    73.13%      0.89470     0.5939
+Test          74.31%      0.89458     0.5943
+Training minus validation accuracy +7.10 percentage points
+14:31:43 V3 cell 34 **ROC Curves, Confusion Matrix and Classification Report**
+              precision    recall  f1-score   support
+
+          no     0.7963    0.8976    0.8439      2500
+      sphere     0.6787    0.6244    0.6504      2500
+        vort     0.7422    0.7072    0.7243      2500
+
+    accuracy                         0.7431      7500
+   macro avg     0.7391    0.7431    0.7395      7500
+weighted avg     0.7391    0.7431    0.7395      7500
+
+14:31:43 V3 cell 36 ## Final Model Export
+Saved weights/full_20261231_132119_302041/V3.pth
+14:31:43 V3 cell 38 **Model Comparison**
+Model      Train    Validation    Test    Test ROC-AUC
+V1        67.09%      64.80%    63.95%      0.83395
+V2        69.49%      67.37%    66.89%      0.84410
+V3        80.23%      73.13%    74.31%      0.89458
+Loaded weights/full_20261231_132119_302041/V3.pth
+V3 DONE 83.71799999999348
+2026-12-31 14:31:44.934959 V4_Residual_CNN.ipynb START
+14:31:47 V4 cell 2 **Import Libraries**
+Device cuda
+14:31:48 V4 cell 4 **Load V3 Weights**
+Loaded weights/full_20261231_132119_302041/V3.pth
+Previous validation ROC-AUC 0.8947
+14:31:48 V4 cell 6 **Reuse the V1 Split**
+Matched original train manifest dc8ec94f9fed42c4687d2e4f26ee5cd9a934ddf76832287dbb10d17647fedc40
+Matched original val manifest 5b060e9c91f13b1cb0223266c3e9453e4852d6221bf280ec3d2cc167b320f8fc
+Full run full_20261231_132119_302041
+Training 27000 Validation 3000 Test 7500
+14:31:49 V4 cell 8 **Restore the V3 Features**
+Restored V3 validation ROC-AUC 0.89470
+14:31:49 V4 cell 11 **Smooth Lens Grid**
+14:31:49 V4 cell 13 **Initial Lens Parameters**
+14:31:49 V4 cell 15 **Smooth Lens Prediction**
+14:31:49 V4 cell 17 **Lens Fitting**
+14:31:49 V4 cell 19 **Residual Visualization**
+14:31:49 V4 cell 21 **Residual Input Channels**
+14:31:49 V4 cell 23 **V4 Model Architecture**
+14:31:49 V4 cell 25 **Test-Time Augmentation**
+14:31:49 V4 cell 27 **Prepare the Residual Images**
+Residual shape (30000, 3, 64, 64)
+14:32:32 V4 cell 29 **Initialize V4**
+Trainable parameters 319175
+14:32:32 V4 cell 31 **V4 Optimizer and Learning Rate**
+14:32:34 V4 cell 33 **Training One Epoch**
+14:32:34 V4 cell 35 **V4 Validation**
+14:32:34 V4 cell 37 **V4 Model Training**
+Epoch  1   Loss 0.3743   Accuracy 69.60%   AUC 0.97278
+Epoch  2   Loss 0.2037   Accuracy 94.93%   AUC 0.99349
+Epoch  3   Loss 0.1400   Accuracy 94.20%   AUC 0.99609
+Epoch  4   Loss 0.0968   Accuracy 94.07%   AUC 0.99632
+Epoch  5   Loss 0.0794   Accuracy 98.30%   AUC 0.99919
+Epoch  6   Loss 0.0658   Accuracy 95.30%   AUC 0.99793
+Epoch  7   Loss 0.0636   Accuracy 98.07%   AUC 0.99839
+Epoch  8   Loss 0.0522   Accuracy 98.17%   AUC 0.99910
+Epoch  9   Loss 0.0489   Accuracy 98.73%   AUC 0.99923
+Epoch 10   Loss 0.0475   Accuracy 98.67%   AUC 0.99952
+Epoch 11   Loss 0.0406   Accuracy 98.77%   AUC 0.99921
+Epoch 12   Loss 0.0400   Accuracy 98.70%   AUC 0.99925
+Epoch 13   Loss 0.0374   Accuracy 98.47%   AUC 0.99902
+Epoch 14   Loss 0.0328   Accuracy 98.97%   AUC 0.99970
+Epoch 15   Loss 0.0280   Accuracy 99.23%   AUC 0.99949
+Epoch 16   Loss 0.0244   Accuracy 99.43%   AUC 0.99969
+Epoch 17   Loss 0.0239   Accuracy 99.37%   AUC 0.99966
+Epoch 18   Loss 0.0202   Accuracy 99.50%   AUC 0.99972
+Epoch 19   Loss 0.0188   Accuracy 99.47%   AUC 0.99975
+Epoch 20   Loss 0.0150   Accuracy 99.43%   AUC 0.99973
+Epoch 21   Loss 0.0156   Accuracy 99.37%   AUC 0.99972
+Epoch 22   Loss 0.0144   Accuracy 99.40%   AUC 0.99974
+Best epoch 18    Validation accuracy 99.50%
+14:39:06 V4 cell 39 **V4 Training History**
+14:39:07 V4 cell 41 ## Experimental Analysis
+14:39:17 V4 cell 43 **Final Test Prediction**
+14:39:45 V4 cell 45 **Overfitting Check**
+Split         Accuracy    ROC-AUC     Loss
+Training      99.72%      0.99990     0.0126
+Validation    99.50%      0.99972     0.0212
+Test          99.32%      0.99968     0.0246
+Training minus validation accuracy +0.22 percentage points
+14:39:46 V4 cell 47 **ROC Curves, Confusion Matrix and Classification Report**
+              precision    recall  f1-score   support
+
+          no     0.9952    0.9996    0.9974      2500
+      sphere     0.9936    0.9860    0.9898      2500
+        vort     0.9908    0.9940    0.9924      2500
+
+    accuracy                         0.9932      7500
+   macro avg     0.9932    0.9932    0.9932      7500
+weighted avg     0.9932    0.9932    0.9932      7500
+
+14:39:46 V4 cell 49 ## Final Model Export
+Saved weights/full_20261231_132119_302041/V4.pth
+14:39:46 V4 cell 51 **Final Comparison**
+Model      Train    Validation    Test    Test ROC-AUC
+V1        67.09%      64.80%    63.95%      0.83395
+V2        69.49%      67.37%    66.89%      0.84410
+V3        80.23%      73.13%    74.31%      0.89458
+V4        99.72%      99.50%    99.32%      0.99968
+Loaded weights/full_20261231_132119_302041/V4.pth
+V4 DONE 478.8279999999795
